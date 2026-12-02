@@ -1,0 +1,21 @@
+#naruto-status-badge {
+  position: fixed;
+  top: 80px;
+  right: 40px;
+  z-index: 999999;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: 'Netflix Sans', Helvetica, Arial, sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+  color: white;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+#naruto-status-badge.hide { opacity: 0; }
+#naruto-status-badge.show { opacity: 0.92; }
+#naruto-status-badge.canon { background-color: #2ecc71; }
+#naruto-status-badge.relleno { background-color: #e74c3c; }
+#naruto-status-badge.mixto { background-color: #f39c12; }
