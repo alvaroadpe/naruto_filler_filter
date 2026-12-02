@@ -1,10 +1,7 @@
-const GITHUB_DATA_URL = "https://raw.githubusercontent.com/alvaroadpe/naruto_filler_filter/main/episodes.json";
-
-let seasonStart = {};
+const GITHUB_DATA_URL = "https://raw.githubusercontent.com/TU_USUARIO/TU_REPO/main/episodes.json";
 let episodeMap = {};
 
 function buildMap(data) {
-  seasonStart = data.seasonStart || {};
   episodeMap = {};
   for (const [start, end, type] of data.ranges || []) {
     for (let ep = start; ep <= end; ep++) {
@@ -14,7 +11,6 @@ function buildMap(data) {
 }
 
 async function loadData() {
-  // Carga caché local primero para respuesta instantánea
   const cached = localStorage.getItem("naruto_ep_data");
   if (cached) buildMap(JSON.parse(cached));
 
@@ -52,16 +48,14 @@ function checkEpisode() {
     return;
   }
 
-  // Funciona en español de Latinoamérica y España ("T1:E5", "Temporada 1: Ep. 5")
-  const match = fullText.match(/T(?:emporada)?\s*(\d+)\s*:\s*E(?:p\.?|pisodio)?\s*(\d+)/i);
+  // Extrae el número tras "E", "Ep." o "Episodio" sin importar la temporada
+  const match = fullText.match(/\bE(?:p\.?|pisodio)?\s*(\d+)\b/i);
   if (match) {
-    const season = parseInt(match[1], 10);
-    const epInSeason = parseInt(match[2], 10);
-    const globalEp = (seasonStart[season] || 1) + epInSeason - 1;
-    const status = episodeMap[globalEp];
+    const epNumber = parseInt(match[1], 10);
+    const status = episodeMap[epNumber];
 
     if (status) {
-      badge.textContent = `Ep. ${globalEp} — ${status}`;
+      badge.textContent = `Ep. ${epNumber} — ${status}`;
       badge.className = "show " + status.toLowerCase().split(" ")[0];
       return;
     }
