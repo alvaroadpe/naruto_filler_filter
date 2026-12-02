@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Naruto Shippuden Canon/Relleno (ES)",
+  "version": "1.1",
+  "description": "Detecta si el episodio de Naruto Shippuden en Netflix es Canon o Relleno.",
+  "host_permissions": ["https://raw.githubusercontent.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.netflix.com/watch/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
