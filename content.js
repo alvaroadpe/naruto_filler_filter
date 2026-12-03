@@ -1,5 +1,13 @@
-const GITHUB_DATA_URL = "https://raw.githubusercontent.com/TU_USUARIO/TU_REPO/main/episodes.json";
+const GITHUB_DATA_URL = "https://raw.githubusercontent.com/alvaroadpe/naruto_filler_filter/main/episodes.json";
+
 let episodeMap = {};
+
+function normalize(str) {
+  return str
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
 
 function buildMap(data) {
   episodeMap = {};
@@ -28,28 +36,35 @@ async function loadData() {
 }
 
 function getBadge() {
+  const container = document.fullscreenElement || document.body;
   let badge = document.getElementById("naruto-status-badge");
   if (!badge) {
     badge = document.createElement("div");
     badge.id = "naruto-status-badge";
-    document.body.appendChild(badge);
+  }
+  if (badge.parentElement !== container) {
+    container.appendChild(badge);
   }
   return badge;
 }
 
 function checkEpisode() {
   const titleContainer = document.querySelector('[data-uia="video-title"]');
-  const badge = getBadge();
   if (!titleContainer) return;
 
-  const fullText = titleContainer.innerText || "";
-  if (!/shippuden/i.test(fullText)) {
+  const badge = getBadge();
+  const parts = Array.from(titleContainer.querySelectorAll("h4, span"))
+    .map(el => el.textContent.trim())
+    .filter(Boolean);
+  const rawText = parts.length > 0 ? parts.join(" ") : (titleContainer.innerText || "");
+  const fullText = normalize(rawText);
+
+  if (!fullText.includes("shippuden")) {
     badge.className = "hide";
     return;
   }
 
-  // Extrae el número tras "E", "Ep." o "Episodio" sin importar la temporada
-  const match = fullText.match(/\bE(?:p\.?|pisodio)?\s*(\d+)\b/i);
+  const match = fullText.match(/(?:\b|shippuden)e(?:p\.?|pisodio)?\s*(\d+)/);
   if (match) {
     const epNumber = parseInt(match[1], 10);
     const status = episodeMap[epNumber];
@@ -57,11 +72,8 @@ function checkEpisode() {
     if (status) {
       badge.textContent = `Ep. ${epNumber} — ${status}`;
       badge.className = "show " + status.toLowerCase().split(" ")[0];
-      return;
     }
   }
-
-  badge.className = "hide";
 }
 
 loadData();
