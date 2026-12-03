@@ -1,5 +1,4 @@
 const GITHUB_DATA_URL = "https://raw.githubusercontent.com/alvaroadpe/naruto_filler_filter/main/episodes.json";
-
 let episodeMap = {};
 
 function normalize(str) {
@@ -48,11 +47,40 @@ function getBadge() {
   return badge;
 }
 
-function checkEpisode() {
-  const titleContainer = document.querySelector('[data-uia="video-title"]');
-  if (!titleContainer) return;
+function isTitleVisible(el) {
+  if (!el) return false;
+  const rect = el.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) return false;
 
+  let current = el;
+  while (current && current !== document.body) {
+    const style = window.getComputedStyle(current);
+    if (
+      style.display === "none" ||
+      style.visibility === "hidden" ||
+      parseFloat(style.opacity) < 0.1
+    ) {
+      return false;
+    }
+    current = current.parentElement;
+  }
+  return true;
+}
+
+function checkEpisode() {
   const badge = getBadge();
+
+  if (!location.pathname.startsWith("/watch")) {
+    if (badge.className !== "hide") badge.className = "hide";
+    return;
+  }
+
+  const titleContainer = document.querySelector('[data-uia="video-title"]');
+  if (!isTitleVisible(titleContainer)) {
+    if (badge.className !== "hide") badge.className = "hide";
+    return;
+  }
+
   const parts = Array.from(titleContainer.querySelectorAll("h4, span"))
     .map(el => el.textContent.trim())
     .filter(Boolean);
@@ -60,7 +88,7 @@ function checkEpisode() {
   const fullText = normalize(rawText);
 
   if (!fullText.includes("shippuden")) {
-    badge.className = "hide";
+    if (badge.className !== "hide") badge.className = "hide";
     return;
   }
 
@@ -70,11 +98,16 @@ function checkEpisode() {
     const status = episodeMap[epNumber];
 
     if (status) {
-      badge.textContent = `Ep. ${epNumber} — ${status}`;
-      badge.className = "show " + status.toLowerCase().split(" ")[0];
+      const nextText = `Ep. ${epNumber} — ${status}`;
+      const nextClass = "show " + status.toLowerCase().split(" ")[0];
+      if (badge.textContent !== nextText) badge.textContent = nextText;
+      if (badge.className !== nextClass) badge.className = nextClass;
+      return;
     }
   }
+
+  if (badge.className !== "hide") badge.className = "hide";
 }
 
 loadData();
-new MutationObserver(checkEpisode).observe(document.body, { childList: true, subtree: true });
+setInterval(checkEpisode, 300);

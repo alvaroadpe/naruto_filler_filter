@@ -2,7 +2,7 @@
   position: fixed;
   top: 80px;
   right: 40px;
-  z-index: 999999;
+  z-index: 2147483647;
   padding: 8px 16px;
   border-radius: 6px;
   font-family: 'Netflix Sans', Helvetica, Arial, sans-serif;
