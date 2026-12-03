@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Naruto Shippuden Canon / Filler Detector",
-  "version": "1.4",
+  "version": "1.5",
   "description": "Displays whether the Naruto Shippuden episode on Netflix is Canon, Filler, or Mixed.",
   "icons": {
     "16": "icon.png",
@@ -9,7 +9,8 @@
     "128": "icon.png"
   },
   "action": {
-    "default_icon": "icon.png"
+    "default_icon": "icon.png",
+    "default_popup": "popup.html"
   },
   "host_permissions": ["https://raw.githubusercontent.com/*"],
   "content_scripts": [
