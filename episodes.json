@@ -1,8 +1,8 @@
 {
   "labels": {
     "C": "Canon",
-    "F": "Relleno",
-    "M": "Mixto / Novela"
+    "F": "Filler",
+    "M": "Mixed / Novel"
   },
   "ranges": [
     [1, 27, "C"], [28, 28, "M"], [29, 44, "C"], [45, 45, "M"], [46, 56, "C"],

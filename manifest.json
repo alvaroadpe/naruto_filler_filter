@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Naruto Shippuden Canon/Relleno (ES)",
-  "version": "1.3",
-  "description": "Detecta si el episodio de Naruto Shippuden en Netflix es Canon o Relleno.",
+  "name": "Naruto Shippuden Canon / Filler Detector",
+  "version": "1.4",
+  "description": "Displays whether the Naruto Shippuden episode on Netflix is Canon, Filler, or Mixed.",
   "icons": {
     "16": "icon.png",
     "48": "icon.png",

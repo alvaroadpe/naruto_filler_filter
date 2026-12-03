@@ -17,5 +17,5 @@
 #naruto-status-badge.hide { opacity: 0; }
 #naruto-status-badge.show { opacity: 0.92; }
 #naruto-status-badge.canon { background-color: #2ecc71; }
-#naruto-status-badge.relleno { background-color: #e74c3c; }
-#naruto-status-badge.mixto { background-color: #f39c12; }
+#naruto-status-badge.filler { background-color: #e74c3c; }
+#naruto-status-badge.mixed { background-color: #f39c12; }

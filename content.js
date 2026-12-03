@@ -18,19 +18,19 @@ function buildMap(data) {
 }
 
 async function loadData() {
-  const cached = localStorage.getItem("naruto_ep_data");
+  const cached = localStorage.getItem("naruto_ep_data_v2");
   if (cached) buildMap(JSON.parse(cached));
 
   try {
     const res = await fetch(GITHUB_DATA_URL, { cache: "no-store" });
     if (res.ok) {
       const freshData = await res.json();
-      localStorage.setItem("naruto_ep_data", JSON.stringify(freshData));
+      localStorage.setItem("naruto_ep_data_v2", JSON.stringify(freshData));
       buildMap(freshData);
       checkEpisode();
     }
   } catch (err) {
-    console.warn("Naruto Detector: usando caché local.", err);
+    console.warn("Naruto Detector: using local cache.", err);
   }
 }
 
@@ -92,7 +92,7 @@ function checkEpisode() {
     return;
   }
 
-  const match = fullText.match(/(?:\b|shippuden)e(?:p\.?|pisodio)?\s*(\d+)/);
+  const match = fullText.match(/(?:\b|shippuden)e(?:p\.?|pisode|pisodio)?\s*(\d+)/);
   if (match) {
     const epNumber = parseInt(match[1], 10);
     const status = episodeMap[epNumber];
